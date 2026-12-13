@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>ViarMedia</title>
+<style>body{font-family:-apple-system,Segoe UI,Roboto,sans-serif;color:#141A26;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0;background:#F4F5F8}</style>
+</head>
+<body>
+<p id="m">Hesabın bağlanıyor…</p>
+<script>
+// Meta izin ekranından dönen kişiyi, kendi bilgisayarında çalışan ViarMedia'ya geri gönderir.
+// Bu sayfa hiçbir şeyi saklamaz ve başka hiçbir yere göndermez.
+(function () {
+  var q = location.search;
+  if (/[?&](code|error)=/.test(q) && /[?&]state=/.test(q)) {
+    location.replace("http://localhost:8767/donus" + q);
+  } else {
+    document.getElementById("m").textContent = "Bu sayfa yalnız hesap bağlama sırasında kullanılır.";
+  }
+})();
+</script>
+</body>
+</html>
